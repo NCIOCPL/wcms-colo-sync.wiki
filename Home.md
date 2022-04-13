@@ -1,9 +1,9 @@
 The COLO AWS Control script will be run on the same server as the File-copy batch script, using Windows task scheduler
 
 There are three tasks invoked in this order by the control script: aws_refresh.ps1
-1.	File-copy batch script, exit code of 0 means success
-2.	DB stored procedure, return code of 0 means success
-3.	centOS Elasticsearch index restore, output message of "success" means success
+1. File-copy batch script, exit code of 0 means success
+2. DB stored procedure, return code of 0 means success
+3. centOS Elasticsearch index restore, output message of "success" means success
  
 If any of the tasks returns a code other than the expected success code, the control script will send email and halt.
  
@@ -21,7 +21,7 @@ Run the script below to output a list of files that were published to PROD wit
 1. Run script on Shady Grove PROD Percussion DB. Note: replace the publishing dates with any date of interest
 
 `select location, min(publishing_date)   from PSX_PUBLICATION_DOC d where location like 'live/%'   group by location having min(publishing_date) between '2018-2-26 03:00:00' and '2018-2-27 21:00:00' order by 1`
- 
+
 2. Capture outputted list of cancer.gov locations and dates
  example location: live/publishedcontent/PageInstructions/about-nci/organization/cgh/blog/2018/int-hpv.xml
 
